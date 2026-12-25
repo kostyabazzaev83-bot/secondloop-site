@@ -149,11 +149,14 @@ function parseProduct(post) {
 
   let desc = descLines.join(' ').replace(/\s+/g, ' ').trim();
   desc = desc.replace(/Оригинал\s*✅?/gi, '').replace(/\s{2,}/g, ' ').trim();
+  if (desc) desc = desc.charAt(0).toUpperCase() + desc.slice(1);
   if (!desc) desc = title + ' — оригинальная вещь из наличия second Loop.';
 
   // дедуп спеков
   const seenK = new Set();
-  const specsClean = specs.filter(([k]) => { if (seenK.has(k)) return false; seenK.add(k); return true; });
+  const specsClean = specs
+    .map(([k, v]) => [k, String(v).replace(/\.$/, '').trim()])
+    .filter(([k]) => { if (seenK.has(k)) return false; seenK.add(k); return true; });
   if (!specsClean.length) specsClean.push(['Наличие', 'В наличии']);
 
   const cat = detectCat(title, desc);

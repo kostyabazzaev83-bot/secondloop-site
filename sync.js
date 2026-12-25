@@ -79,7 +79,15 @@ function detectCat(title, desc) {
 function parseProduct(post) {
   if (!post.text || !post.photos.length) return null;
 
-  const text = post.text.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  // кодовое слово: на сайт попадают только посты, где есть «НОВИНКА» заглавными буквами
+  if (!post.text.includes('НОВИНКА')) return null;
+
+  const text = post.text
+    .replace(/\r/g, '')
+    .replace(/НОВИНКА/g, ' ')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
   // цена
   const priceM = text.match(/Цена\s*[:\-–—]?\s*(\d[\d\s.,  ]{2,})/i);
@@ -315,4 +323,8 @@ async function main() {
   log('готово: товаров', products.length, '| добавлено', added);
 }
 
-main().catch(e => { log('FATAL', e.stack || e.message); process.exit(1); });
+if (require.main === module) {
+  main().catch(e => { log('FATAL', e.stack || e.message); process.exit(1); });
+}
+
+module.exports = { parseProduct, slugify, detectCat };

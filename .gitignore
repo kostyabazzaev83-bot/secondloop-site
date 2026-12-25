@@ -2,6 +2,7 @@
 !/site/
 !/sync.js
 !/sync-state.json
+!/heartbeat.txt
 !/.github/
 !/.gitignore
 

@@ -265,7 +265,6 @@ async function main() {
   for (const p of products) { if (fresh.has(p.slug)) p.isNew = true; else delete p.isNew; }
 
   const maxPost = Math.max(maxKnown, ...posts.map(p => p.id));
-  const changed = added > 0 || maxPost !== (state.lastSeen || 0);
 
   if (added > 0) {
     fs.writeFileSync(productsFile, JSON.stringify(products, null, 2));
@@ -279,12 +278,29 @@ async function main() {
       if (files.length) manifest[dir] = files.map(f => `img/${dir}/${f}`);
     }
     fs.writeFileSync(photosFile, JSON.stringify(manifest, null, 2));
+  }
 
+  // деплоим, если изменились данные сайта (новый товар, правки products.json и т.п.)
+  const crypto = require('crypto');
+  const h = crypto.createHash('sha1');
+  for (const f of ['products.json', 'photos.json', 'index.html', 'app.js', 'styles.css', 'fonts.css']) {
+    try { h.update(fs.readFileSync(path.join(SITE, f))); } catch (e) {}
+  }
+  try {
+    for (const dir of fs.readdirSync(IMG).sort()) {
+      const files = fs.readdirSync(path.join(IMG, dir)).filter(f => f.endsWith('.jpg')).sort();
+      h.update(dir + ':' + files.join(','));
+    }
+  } catch (e) {}
+  const siteHash = h.digest('hex');
+
+  if (added > 0 || siteHash !== state.deployedHash) {
     log('деплой на', DOMAIN, '...');
     const surgeCmd = path.join(process.env.APPDATA || '', 'npm', 'surge.cmd');
     const surgeBin = process.platform === 'win32' && fs.existsSync(surgeCmd) ? `"${surgeCmd}"` : 'surge';
     try {
-      const out = execSync(`${surgeBin} ./site ${DOMAIN}`, { cwd: ROOT, shell: true, encoding: 'utf8', timeout: 180000 });
+      execSync(`${surgeBin} ./site ${DOMAIN}`, { cwd: ROOT, shell: true, encoding: 'utf8', timeout: 180000 });
+      state.deployedHash = siteHash;
       log('деплой ok');
     } catch (e) {
       log('ОШИБКА деплоя:', (e.stdout || '') + (e.stderr || '') + e.message);
@@ -293,10 +309,8 @@ async function main() {
     log('новых товаров нет, последний пост:', maxPost);
   }
 
-  if (maxPost > (state.lastSeen || 0)) {
-    state.lastSeen = maxPost;
-    fs.writeFileSync(STATE, JSON.stringify(state));
-  }
+  if (maxPost > (state.lastSeen || 0)) state.lastSeen = maxPost;
+  fs.writeFileSync(STATE, JSON.stringify(state));
 
   log('готово: товаров', products.length, '| добавлено', added);
 }

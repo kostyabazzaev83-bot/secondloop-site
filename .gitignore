@@ -1,0 +1,8 @@
+/*
+!/site/
+!/sync.js
+!/sync-state.json
+!/.github/
+!/.gitignore
+
+site/.surge/

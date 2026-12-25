@@ -1,0 +1,44 @@
+name: second Loop sync
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install surge
+        run: npm install -g surge
+
+      - name: Sync Telegram channel -> site
+        env:
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: node sync.js
+
+      - name: Commit changes
+        run: |
+          git config user.name "secondloop-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A site sync-state.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "sync: new items from Telegram"
+            git push
+          fi

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>second Loop — аутентичный стритвир с вторичного рынка</title>
+<meta name="description" content="second Loop — ресейл аутентичного стритвира. Balenciaga, Nike, Number (N)ine, Silk Moscow. Находим, проверяем, привозим. Каталог и выкуп под заказ.">
+<meta name="theme-color" content="#0F0E0C">
+<meta property="og:title" content="second Loop">
+<meta property="og:description" content="Аутентичный стритвир с вторичного рынка. FIND IT. GET IT. WEAR IT.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://secondloop.surge.sh/">
+<link rel="preload" href="fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230F0E0C'/%3E%3Ctext x='50' y='72' font-family='Helvetica,Arial' font-size='62' font-weight='bold' fill='%23E7E2D8' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="second Loop — на главную">
+    <span class="nav__logo-mark">S</span>
+    <span class="nav__logo-text">second<em>loop</em></span>
+  </a>
+  <nav class="nav__links" aria-label="Основная навигация">
+    <a href="#catalog" data-scroll>Каталог</a>
+    <a href="#sourcing" data-scroll>Под заказ</a>
+    <a href="#how" data-scroll>Как купить</a>
+  </nav>
+  <div class="nav__right">
+    <a class="nav__tg" href="https://t.me/ntarewq" target="_blank" rel="noopener">
+      <span class="dot"></span> @ntarewq
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ───────────────────────── HERO ───────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <div class="hero__top">
+        <span class="mono">RESALE&nbsp;/&nbsp;EST.&nbsp;2026</span>
+        <span class="mono">MOSCOW&nbsp;—&nbsp;WORLDWIDE</span>
+      </div>
+
+      <h1 class="hero__title" aria-label="second Loop">
+        <span class="hero__title-line" data-line>second</span>
+        <span class="hero__title-line hero__title-line--outline" data-line>loop</span>
+      </h1>
+
+      <div class="hero__bottom">
+        <p class="hero__lead">
+          Аутентичные вещи с вторичного рынка. Находим на Mercari, Grailed,
+          FARFETCH и Oskelly, проверяем каждую позицию и привозим вам.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--light" href="#catalog" data-scroll>
+            <span>Смотреть каталог</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="https://t.me/ntarewq" target="_blank" rel="noopener">Написать в Telegram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll mono" aria-hidden="true"><span>SCROLL</span><i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>AUTHENTIC STREETWEAR</span><span class="sep">✳</span>
+      <span>SECOND LIFE</span><span class="sep">✳</span>
+      <span>BUY · SELL · REPEAT</span><span class="sep">✳</span>
+      <span>AUTHENTIC STREETWEAR</span><span class="sep">✳</span>
+      <span>SECOND LIFE</span><span class="sep">✳</span>
+      <span>BUY · SELL · REPEAT</span><span class="sep">✳</span>
+      <span>AUTHENTIC STREETWEAR</span><span class="sep">✳</span>
+      <span>SECOND LIFE</span><span class="sep">✳</span>
+      <span>BUY · SELL · REPEAT</span><span class="sep">✳</span>
+    </div>
+  </div>
+
+  <!-- ───────────────────────── CATALOG ───────────────────────── -->
+  <section class="catalog" id="catalog">
+    <div class="section-head">
+      <div class="section-head__left">
+        <span class="mono section-head__index">01 / CATALOG</span>
+        <h2 class="section-head__title">Каталог</h2>
+      </div>
+      <div class="section-head__right">
+        <p class="section-head__note">
+          Все позиции в наличии. Состояние указано честно — <br>
+          каждая вещь проверена перед отправкой.
+        </p>
+        <div class="filters" role="tablist" aria-label="Фильтр по категориям">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">Все <sup id="count-all">0</sup></button>
+          <button class="filter" data-filter="outer" role="tab" aria-selected="false">Верх</button>
+          <button class="filter" data-filter="bottom" role="tab" aria-selected="false">Низ</button>
+          <button class="filter" data-filter="shoes" role="tab" aria-selected="false">Обувь</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="catalog__foot">
+      <p class="mono">КАТАЛОГ ОБНОВЛЯЕТСЯ ПО МЕРЕ ПОСТУПЛЕНИЙ</p>
+      <a class="link-arrow" href="https://t.me/secondLoopp" target="_blank" rel="noopener">
+        Все поступления в Telegram
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── HOW ───────────────────────── -->
+  <section class="how" id="how">
+    <div class="section-head section-head--tight">
+      <div class="section-head__left">
+        <span class="mono section-head__index">02 / HOW IT WORKS</span>
+        <h2 class="section-head__title">Как купить</h2>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step__num mono">01</span>
+        <h3 class="step__title">Выбираете вещь</h3>
+        <p class="step__text">Открывайте карточку, смотрите все фото, размер и состояние.</p>
+      </li>
+      <li class="step">
+        <span class="step__num mono">02</span>
+        <h3 class="step__title">Пишете в Telegram</h3>
+        <p class="step__text">@ntarewq — бронь, дополнительные фото и видео, вопросы по посадке. Отвечаем быстро.</p>
+      </li>
+      <li class="step">
+        <span class="step__num mono">03</span>
+        <h3 class="step__title">Оплата и отправка</h3>
+        <p class="step__text">Доставка по России и СНГ. Упаковка, трек-номер и поддержка до получения посылки.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ───────────────────────── SOURCING ───────────────────────── -->
+  <section class="sourcing" id="sourcing">
+    <div class="sourcing__head">
+      <span class="mono">03 / SOURCING</span>
+      <h2 class="sourcing__title"><span>Не нашли нужное?</span><span class="sourcing__title-accent">We'll find it.</span></h2>
+      <p class="sourcing__lead">
+        Выкупаем вещи с международных площадок под заказ: находим лот,
+        проверяем подлинность, привозим. Считаем стоимость до покупки.
+      </p>
+    </div>
+
+    <ul class="sources">
+      <li class="source"><span class="source__name">Mercari</span><span class="source__meta mono">JAPAN</span><span class="source__tag">выкуп под заказ</span></li>
+      <li class="source"><span class="source__name">Grailed</span><span class="source__meta mono">USA</span><span class="source__tag">выкуп под заказ</span></li>
+      <li class="source"><span class="source__name">FARFETCH</span><span class="source__meta mono">EUROPE</span><span class="source__tag">выкуп под заказ</span></li>
+      <li class="source"><span class="source__name">Oskelly</span><span class="source__meta mono">RUSSIA</span><span class="source__tag">выкуп под заказ</span></li>
+    </ul>
+
+    <a class="sourcing__cta" href="https://t.me/ntarewq" target="_blank" rel="noopener">
+      <span>Обсудить выкуп</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a>
+  </section>
+
+  <!-- ───────────────────────── PROMO ───────────────────────── -->
+  <section class="promo">
+    <div class="promo__inner">
+      <span class="mono promo__label">PROMO</span>
+      <p class="promo__text">Промокод <strong>LANK</strong> — скидка <strong>5%</strong> на любой товар</p>
+      <a class="btn btn--light btn--sm" href="https://t.me/ntarewq" target="_blank" rel="noopener">Забрать</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <div class="footer__brand">
+      <span class="footer__wordmark">second<em>loop</em></span>
+      <p class="mono">AUTHENTIC STREETWEAR. SECOND LIFE.<br>BUY · SELL · REPEAT</p>
+    </div>
+    <div class="footer__cols">
+      <div class="footer__col">
+        <span class="mono footer__col-title">Связь</span>
+        <a href="https://t.me/ntarewq" target="_blank" rel="noopener">@ntarewq</a>
+        <a href="https://t.me/secondLoopp" target="_blank" rel="noopener">Канал</a>
+      </div>
+      <div class="footer__col">
+        <span class="mono footer__col-title">Разделы</span>
+        <a href="#catalog" data-scroll>Каталог</a>
+        <a href="#sourcing" data-scroll>Выкуп под заказ</a>
+        <a href="#how" data-scroll>Как купить</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span class="mono">© 2026 SECOND LOOP</span>
+    <span class="mono">ВСЕ ВЕЩИ — ОРИГИНАЛ</span>
+    <span class="mono">MOSCOW</span>
+  </div>
+</footer>
+
+<!-- ───────────────────────── PRODUCT MODAL ───────────────────────── -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__panel">
+    <button class="modal__close" data-close aria-label="Закрыть">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+
+    <div class="modal__media">
+      <div class="modal__stage" id="stage">
+        <img class="modal__img" id="modal-img" alt="">
+      </div>
+      <div class="modal__thumbs" id="modal-thumbs"></div>
+    </div>
+
+    <div class="modal__info">
+      <div class="modal__eyebrow mono" id="modal-eyebrow"></div>
+      <h2 class="modal__title" id="modal-title"></h2>
+      <div class="modal__price" id="modal-price"></div>
+      <p class="modal__desc" id="modal-desc"></p>
+
+      <dl class="specs" id="modal-specs"></dl>
+
+      <div class="modal__actions">
+        <a class="btn btn--dark" id="modal-buy" href="#" target="_blank" rel="noopener">
+          <span>Написать в Telegram</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </div>
+
+      <p class="modal__note mono">ПРОМОКОД LANK — 5% НА ЛЮБОЙ ТОВАР</p>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

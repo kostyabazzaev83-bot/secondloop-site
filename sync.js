@@ -70,8 +70,9 @@ function slugify(str) {
 
 function detectCat(title, desc) {
   const s = (title + ' ' + desc).toLowerCase();
-  if (/sneaker|runner|track|force|air ?max|jordan|dunk|yeezy|new balance|asics|nike|adidas|puma|salomon|boots|лофер|кроссов|кед|туфл|сандал/.test(s)) return 'shoes';
-  if (/jeans|pants|trousers|джинс|штаны|брюк|шорт|карго/.test(s)) return 'bottom';
+  if (/bracelet|браслет|кольц|цепочк|кулон|подвеск|ремень|belt|шапк|кепк|beanie|cap\b|очки|glasses|sunglass|сумк|bag\b|рюкзак|кошел|wallet|аксессуар|украшен|accessor|шарф|scarf|перчат|glove|носк|socks|колье|necklace|earring|серьг|пирсинг|часы|watch/i.test(s)) return 'acc';
+  if (/sneaker|runner|track|force|air ?max|jordan|dunk|yeezy|new balance|asics|nike|adidas|puma|salomon|boots|лофер|кроссов|кед|туфл|сандал|обувь/i.test(s)) return 'shoes';
+  if (/jeans|pants|trousers|джинс|штаны|брюк|шорт|карго|юбк/i.test(s)) return 'bottom';
   return 'outer';
 }
 
@@ -81,7 +82,7 @@ function parseProduct(post) {
   const text = post.text.replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 
   // цена
-  const priceM = text.match(/Цена\s*[:\-–—]?\s*([\d\s  ]{3,})/i);
+  const priceM = text.match(/Цена\s*[:\-–—]?\s*(\d[\d\s.,  ]{2,})/i);
   if (!priceM) return null;
   const price = parseInt(priceM[1].replace(/\D/g, ''), 10);
   if (!price || price < 100) return null;
@@ -89,12 +90,12 @@ function parseProduct(post) {
   const noise = l =>
     /SECOND LOOP/i.test(l) ||
     /По вопросам покупки/i.test(l) ||
+    /@ntarewq/i.test(l) ||
     /FIND IT\. GET IT\. WEAR IT/i.test(l) ||
     /AUTHENTIC STREETWEAR/i.test(l) ||
     /BUY\s*[·•]\s*SELL/i.test(l) ||
     /^ДЕТАЛИ\s*:?\s*$/i.test(l) ||
-    /^Цена\s*[:\-–—]?\s*[\d\s ]+₽?\s*$/i.test(l) ||
-    /^@ntarewq$/i.test(l);
+    /^Цена\s*[:\-–—]?\s*[\d\s.,  ]+₽?\s*$/i.test(l);
 
   let lines = text.split('\n').map(l => l.trim()).filter(l => l && !noise(l));
 
@@ -133,8 +134,12 @@ function parseProduct(post) {
       continue;
     }
 
-    if (!title && l.length <= 70) {
-      title = stripEmoji(l);
+    if (!title) {
+      if (l.length <= 70) { title = l; continue; }
+      const dash = l.match(/^(.{3,70}?)\s+[—–-]\s+(.+)$/);
+      if (dash) { title = dash[1].trim(); descLines.push(dash[2].trim()); continue; }
+      title = l.split(/\s+/).slice(0, 6).join(' ');
+      descLines.push(l);
       continue;
     }
     descLines.push(l);

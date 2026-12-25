@@ -9,6 +9,9 @@ const PRODUCTS = await fetch('products.json')
   .then(r => (r.ok ? r.json() : []))
   .catch(() => []);
 
+const CAT_LABEL = { shoes: 'Обувь', bottom: 'Низ', acc: 'Аксессуары', outer: 'Верх' };
+const catLabel = c => CAT_LABEL[c] || 'Верх';
+
 const fmt = n => n.toLocaleString('ru-RU').replace(/[  ]/g, ' ') + ' ₽';
 
 /* photo manifest */
@@ -45,7 +48,7 @@ const cardMarkup = (p, i) => {
       <span class="card__price">${fmt(p.price)}</span>
     </div>
     <div class="card__sub">
-      <span>${p.specs[0][1]}</span><i></i><span>${p.cat === 'shoes' ? 'Обувь' : p.cat === 'bottom' ? 'Низ' : 'Верх'}</span>
+      <span>${p.specs[0][1]}</span><i></i><span>${catLabel(p.cat)}</span>
     </div>
   </article>`;
 };
@@ -85,7 +88,7 @@ function openProduct(slug) {
   if (!p) return;
 
   document.getElementById('modal-eyebrow').textContent =
-    `${p.cat === 'shoes' ? 'ОБУВЬ' : p.cat === 'bottom' ? 'НИЗ' : 'ВЕРХ'} · ${p.isNew ? 'NEW ARRIVAL' : 'IN STOCK'}`;
+    `${catLabel(p.cat).toUpperCase()} · ${p.isNew ? 'NEW ARRIVAL' : 'IN STOCK'}`;
   document.getElementById('modal-title').textContent = p.name;
   document.getElementById('modal-price').textContent = fmt(p.price);
   document.getElementById('modal-desc').textContent = p.desc;
